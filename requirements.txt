@@ -1,2 +1,2 @@
-flask
-gunicorn
+# NO external dependencies required.
+# Uses python standard library.
