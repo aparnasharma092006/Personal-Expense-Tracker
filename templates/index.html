@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Personal Expense Tracker</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <h1>Personal Expense Tracker</h1>
+    <p>Manage Your Daily Expenses</p>
+
+    <div class="main">
+
+        <div class="card">
+            <h3>Total Income</h3>
+            <h2>Rs. {{income}}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Expense</h3>
+            <h2>Rs. {{expense}}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Balance</h3>
+            <h2>Rs. {{balance}}</h2>
+        </div>
+
+    </div>
+
+    <div class="form-box">
+
+        <h2>Add New Transaction</h2>
+
+        <form action="/add" method="POST">
+
+            <input type="text"
+            name="title"
+            placeholder="Enter Name"
+            required>
+
+            <input type="number"
+            name="amount"
+            placeholder="Enter Amount"
+            min="0.01"
+            step="0.01"
+            required>
+
+            <select name="category">
+                <option>Food</option>
+                <option>Travel</option>
+                <option>Shopping</option>
+                <option>Bills</option>
+                <option>Education</option>
+                <option>Salary</option>
+                <option>Other</option>
+            </select>
+
+            <select name="type">
+                <option>Expense</option>
+                <option>Income</option>
+            </select>
+
+            <input type="date"
+            name="date"
+            required>
+
+            <button type="submit">Add Transaction</button>
+
+        </form>
+
+    </div>
+
+    <div class="history">
+
+        <h2>Transaction History</h2>
+
+        <table>
+
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+
+            {{rows}}
+
+        </table>
+
+    </div>
+
+</body>
+</html>
