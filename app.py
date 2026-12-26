@@ -114,9 +114,11 @@ class MyServer(BaseHTTPRequestHandler):
         self.end_headers()
 
 
-server = HTTPServer(("localhost", 8000), MyServer)
+port = int(os.environ.get("PORT", 8000))
+
+server = HTTPServer(("0.0.0.0", port), MyServer)
 
 print("Expense Tracker Started")
-print("Open http://localhost:8000")
+print(f"Server running on port {port}")
 
 server.serve_forever()
